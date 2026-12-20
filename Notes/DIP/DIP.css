@@ -1,0 +1,45 @@
+main {
+    color: #6b7280;
+    animation: fadeUp 1.5s ease both;
+}
+
+nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 24px;
+}
+nav a {
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 16px;
+}
+nav img {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+main a {
+  text-decoration: none;
+  color: #6b7280;
+}
+main a:hover {
+  color: #111111;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
