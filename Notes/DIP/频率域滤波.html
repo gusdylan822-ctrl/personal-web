@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>频率域滤波</title>
+  <script>
+  window.MathJax = {
+    chtml: { displayAlign: 'left' }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="/Notes/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/index.html">Index</a>
+    <a href="/Notes/Notes.html">Notes</a>
+    <a href="https://github.com/gusdylan822-ctrl"><img src="/GitHub.svg" alt="GitHub"></a>
+  </nav>
+  <main>
+    <h1>04_频率域滤波</h1>
+<h2>二维 DFT 的幅度谱与相位各携带什么信息？为什么显示频谱常取对数、常做中心化？</h2>
+<p>幅度表示各频率成分的强度，相位表示各频率成分的位置/结构。取对数为了压缩动态范围。中心化为了把0频放在中间，方便观察与构造滤波器。</p>
+<h2>实图像频谱的对称性从哪来？</h2>
+<p>来自实图像的傅里叶变换满足的共轭对称，所以幅度谱关于中心对称，相位谱反对称。</p>
+<h2>卷积定理说了什么？为什么频域相乘等于空域（循环）卷积？</h2>
+<p>空域卷积对应频率相乘。</p>
+<h2>不补零直接滤波会出现什么伪影？如何正确处理？</h2>
+<p>会导致循环卷积导致的边界环绕，不是简单的模糊。
+应该补零-&gt;滤波-&gt;裁剪。</p>
+<h2>理想、巴特沃斯、高斯低通在过渡带与振铃上的差别？振铃的成因？</h2>
+<p>理想低通过渡带最硬、振铃最强；巴特沃斯过渡带可调、振铃居中；高斯过渡最平滑、无振铃。振铃来自频域硬截断对应的空域 sinc 负旁瓣。</p>
+<h2>低通、高通、带阻、陷波各用于什么问题？采样定理与混叠、摩尔纹、金字塔的关系？</h2>
+<p>低通用于模糊，去噪；高通用于锐化/边缘；用阻用于去掉一个频带；陷波用于去掉特定尖峰。采样定理要求 $f_s\ge2f_{\max}$，不足会混叠/摩尔纹；缩小前先低通；金字塔是“高斯模糊 + 下采样”的多尺度表示。</p>
+<h2>空域与频域</h2>
+<p>空域看像素/卷积；频域看频率/相乘。</p>
+<h2>陷波与低通</h2>
+<p>陷波去周期噪声；低通去随机噪声。</p>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>

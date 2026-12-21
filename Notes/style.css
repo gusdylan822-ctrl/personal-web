@@ -33,6 +33,12 @@ h1 {
     font-size: 48px;
 }
 
+body {
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
 @keyframes fadeUp {
     from {
         opacity: 0;

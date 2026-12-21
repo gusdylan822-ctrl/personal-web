@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>彩色图像处理</title>
+  <script>
+  window.MathJax = {
+    chtml: { displayAlign: 'left' }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="/Notes/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/index.html">Index</a>
+    <a href="/Notes/Notes.html">Notes</a>
+    <a href="https://github.com/gusdylan822-ctrl"><img src="/GitHub.svg" alt="GitHub"></a>
+  </nav>
+  <main>
+    <h1>06_彩色图像处理</h1>
+<h2>RGB、CMY(K)、HSI/HSV、YCbCr、Lab 各自组织方式与典型用途？</h2>
+<p>RGB是红绿蓝加色，用于显示；CMY是青品红黄减色，用于印刷；HSI/HSV是色相，饱和度，亮度强度，用于增强，分割和颜色描述；YCbCr是亮度和色差，用于视频；Lab是亮度和两轴色差，用于色差管理。</p>
+<h2>亮度与色度分离的空间为什么适合增强与压缩？</h2>
+<p>亮度单独成通道，可以单独改亮度而不改色度，避免偏色；压缩时人眼对色度不敏感，可以子采样色度，节省数据。</p>
+<h2>伪彩色、真彩色、假彩色分别是什么？</h2>
+<p>伪彩色是单通道灰度映射成彩色；真彩色时RGB自然颜色；假彩色是多波段赋给RGB。</p>
+<h2>彩色滤波有哪几种策略？各有什么问题？</h2>
+<p>分通道：简单快，但可能偏色；只处理亮度：稳定，但不能调色度；矢量处理：保留颜色关系，但是慢。</p>
+<h2>白平衡与色温的基本思路？</h2>
+<p>不同光源色温不同，白色会偏红/蓝；白平衡调整R/B通道增益，让白色变白。</p>
+<h2>为什么 RGB 转灰度再处理再还原不可逆？</h2>
+<p>因为灰度处理是三变一，信息直接丢失了。</p>
+<h2>设备相关与设备无关</h2>
+<p>RGB/CMY与Lab</p>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>

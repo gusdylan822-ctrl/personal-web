@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>空间滤波</title>
+  <script>
+  window.MathJax = {
+    chtml: { displayAlign: 'left' }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="/Notes/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/index.html">Index</a>
+    <a href="/Notes/Notes.html">Notes</a>
+    <a href="https://github.com/gusdylan822-ctrl"><img src="/GitHub.svg" alt="GitHub"></a>
+  </nav>
+  <main>
+    <h1>03_空间滤波</h1>
+<h2>相关与卷积的差别是什么？什么条件下两者等价？</h2>
+<p>相关不反转，卷积反转180度；核对称的时候两者等价。 
+相关用于模版匹配，卷积用于滤波。 </p>
+<h2>线性滤波、统计排序滤波、保边滤波各⾃的适⽤噪声与代价？</h2>
+<p>线性滤波：适用于高斯噪声，代价低，但是模糊边缘。
+统计排序滤波：适用于椒盐噪声，代价中。
+保边滤波（双边/引导/NLM）：适用于高斯噪声且要保边，代价高，不适用于椒盐。</p>
+<h2>锐化的本质是什么？为什么锐化会同时放⼤噪声？</h2>
+<p>增加灰度变化/高频，突出边缘细节。
+噪声是高频，微分对高频敏感，二阶比一阶更敏感，所以会放大</p>
+<h2>核的⼤⼩、形状、权重和边界处理⽅式如何影响结果？</h2>
+<p>核越大临域越大，平滑更模糊/锐化范围更大。形状决定方向敏感性。权重和=1保亮度，=0做微分。零填充会暗边，复制/镜像更自然。 </p>
+<h2>梯度与拉普拉斯</h2>
+<p>梯度是一阶微分，边缘一个峰，斜坡不为0；拉普拉斯是二阶微分，边缘双峰/零交叉，斜坡内部为0，对噪声更敏感。</p>
+<h2>双边与高斯</h2>
+<p>高斯只看距离，各向同性，会模糊边；双边看距离+灰度，保边。</p>
+<h2>LoG与DoG</h2>
+<p>LoG=高斯+拉普拉斯；GoG=两个高斯之差。</p>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>

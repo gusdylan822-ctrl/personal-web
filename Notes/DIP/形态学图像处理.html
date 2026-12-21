@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>形态学图像处理</title>
+  <script>
+  window.MathJax = {
+    chtml: { displayAlign: 'left' }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="/Notes/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/index.html">Index</a>
+    <a href="/Notes/Notes.html">Notes</a>
+    <a href="https://github.com/gusdylan822-ctrl"><img src="/GitHub.svg" alt="GitHub"></a>
+  </nav>
+  <main>
+    <h1>07_形态学图像处理</h1>
+<h2>腐蚀与膨胀的⼏何解释是什么？它们关于补集有什么对偶关系？</h2>
+<p>腐蚀是结构元完全放进目标，目标是收缩，去小亮物；膨胀时结构元与目标有交集，目标是扩张，填小孔。目标腐蚀就是背景膨胀，目标膨胀就是背景腐蚀。</p>
+<h2>开运算与闭运算的定义、⼏何效果、典型⽤途分别是什么？为什么不能互换？</h2>
+<p>开是先腐蚀后膨胀，去小亮物；闭是先膨胀后腐蚀，扩张。效果不同，不能互换。</p>
+<h2>结构元的形状与尺⼨如何决定"去掉什么、保留什么"？</h2>
+<p>尺寸越大，去掉/填补的东西越多；形状决定方向/结构。</p>
+<h2>击中—击不中变换解决什么问题？边界提取、孔洞填充、连通分量、⻣架怎么做？</h2>
+<p>同时匹配前景和后景，检测精确形状；<br />
+边界提取是原图减去腐蚀图；空洞填充是从空洞内出发，反复膨胀并与原图做补集相交，直到不再变化；<br />
+连通分量从分量内出发，反复膨胀并与原图相交，直到稳定；骨架是反复腐蚀，每次保留腐蚀后开运算减不掉的部分，累计起来。</p>
+<h2>形态学重建与灰度形态学（顶帽、底帽）解决什么普通开闭运算解决不了的问题？</h2>
+<p>重建在去小物体/填空的同时保留大物体形状；顶帽原图 - 开运算抓小亮点，底帽闭运算 - 原图抓小暗点。</p>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
