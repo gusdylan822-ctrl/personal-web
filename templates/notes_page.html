@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <title>{{title}}</title>
   <script>
-  window.MathJax = {
-    chtml: { displayAlign: 'left' }
-  };
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: { displayAlign: 'left' }
+    };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -16,7 +19,9 @@
   <nav>
     <a href="../../index.html">Index</a>
     <a href="../Notes.html">Notes</a>
-    <a href="https://github.com/gusdylan822-ctrl"><img src="../../GitHub.svg" alt="GitHub"></a>
+    <a href="https://github.com/gusdylan822-ctrl">
+      <img src="../../GitHub.svg" alt="GitHub">
+    </a>
   </nav>
   <main>
     {{content}}
